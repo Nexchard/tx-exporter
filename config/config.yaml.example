@@ -1,0 +1,66 @@
+# 腾讯云Exporter配置文件示例
+
+exporter:
+  # Exporter监听端口
+  port: 9091
+  # Exporter监听地址
+  address: "0.0.0.0"
+  # 日志级别 (DEBUG, INFO, WARNING, ERROR, CRITICAL)
+  log_level: "DEBUG"
+  
+# 多账号配置
+# 注意：请将下面的认证信息替换为您从腾讯云获取的真实凭证
+# 获取方式：登录腾讯云控制台 -> 访问管理 -> 访问密钥 -> API密钥管理
+tencent_cloud_accounts:
+  - name: "your_account_name"  # 替换为您的账号名
+    auth:
+      # AK/SK认证方式所需信息
+      ak: "your_secret_id"      # 替换为您的SecretId
+      sk: "your_secret_key"     # 替换为您的SecretKey
+    modules:
+      # 账户余额查询模块 - 对应腾讯云DescribeAccountBalance接口
+      describeaccountbalance:
+        enabled: true                  # 是否启用该模块
+        collection_interval: "1h"       # 采集间隔：支持多种单位（如：60s, 1m, 1h, 1d）
+        
+      # 成本分析模块 - 对应腾讯云DescribeCostExplorerSummary接口
+      describecostexplorersummary:
+        enabled: true                           # 是否启用该模块
+        collection_interval: "1d"               # 采集间隔：支持多种单位（如：60s, 1m, 1h, 1d）
+        params:                                 # API请求参数配置
+          BillType: "1"                         # 账单类型：1-费用账单、2-消耗账单
+          PeriodType: "month"                   # 统计周期：日-day，月-month
+          Dimensions: "project"                 # 分类维度：project-项目
+          FeeType: "cost"                       # 费用类型：cost-总费用，totalCost-原价费用
+          PageSize: 100                         # 每页数量
+          PageNo: 1                             # 起始页
+      
+      # CVM实例查询模块 - 对应腾讯云DescribeInstances接口
+      # 单region配置示例
+      describeinstances:
+        enabled: true                           # 是否启用该模块
+        collection_interval: "5m"               # 采集间隔：支持多种单位（如：60s, 1m, 1h, 1d）
+        region: "ap-guangzhou"                  # 区域参数
+      
+      # 多region配置示例
+      # describeinstances:
+      #   enabled: true                         # 是否启用该模块
+      #   collection_interval: "5m"             # 采集间隔：支持多种单位（如：60s, 1m, 1h, 1d）
+      #   regions:                              # 多区域参数
+      #     - "ap-guangzhou"
+      #     - "ap-beijing"
+      #     - "ap-shanghai"
+      
+      # 域名列表查询模块 - 对应腾讯云DescribeDomainNameList接口
+      describedomainnamelist:
+        enabled: true                           # 是否启用该模块
+        collection_interval: "1h"               # 采集间隔：支持多种单位（如：60s, 1m, 1h, 1d）
+        
+      # SSL证书查询模块 - 对应腾讯云DescribeCertificates接口
+      describecertificates:
+        enabled: true                           # 是否启用该模块
+        collection_interval: "1h"               # 采集间隔：支持多种单位（如：60s, 1m, 1h, 1d）
+        params:                                 # API请求参数配置
+          CertificateStatus:                    # 证书状态：1 = 已通过
+            - 1
+          Limit: 1000                           # 每页数量

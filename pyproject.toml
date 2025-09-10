@@ -1,0 +1,21 @@
+[project]
+name = "tencent-cloud-exporter"
+version = "0.1.0"
+description = "Prometheus Exporter for Tencent Cloud"
+readme = "README.md"
+
+dependencies = [
+    "prometheus-client>=0.17.0",
+    "PyYAML>=6.0",
+    "requests>=2.31.0",
+    "python-dateutil>=2.9.0.post0",
+    "tencentcloud-sdk-python-billing==3.0.1428",
+    "tencentcloud-sdk-python-cvm==3.0.1422",
+    "tencentcloud-sdk-python-domain>=3.0.947",
+    "tencentcloud-sdk-python-ssl>=3.0.1443",
+]
+
+
+[[tool.uv.index]]
+url = "https://pypi.tuna.tsinghua.edu.cn/simple"
+default = true
