@@ -198,39 +198,124 @@ Exporter采用主动采集模式，定期请求腾讯云API获取数据并存储
 
 ## 安装与运行
 
-### 使用UV安装（推荐）
+### 安装步骤
 
-1. 安装UV:
+1. **安装uv工具**
+   ```bash
+   # 使用官方脚本安装uv（推荐）
+   curl -LsSf https://astral.sh/uv/install.sh | sh
+   ```
 
-```
-pip install uv
-```
+2. **安装Python**
+   ```bash
+   # 使用uv安装Python（推荐方式）
+   uv python install 3.11
+   ```
 
-2. 安装依赖:
+3. **获取项目文件**
+   ```bash
+   # 克隆项目仓库
+   git clone https://github.com/Nexchard/tx-exporter.git /opt/tx-exporter
+   
+   # 切换到项目目录
+   cd /opt/tx-exporter
+   
+   # 安装项目依赖
+   uv sync
+   ```
+   
+5. **配置服务**
+   ```bash
+   # 复制服务文件
+   cp /opt/tx-exporter/tx-exporter.service /etc/systemd/system/
+   
+   # 重新加载systemd配置
+   systemctl daemon-reload
+   
+   # 启用服务
+   systemctl enable tx-exporter
+   ```
 
-```
-uv sync
-```
+6. **配置华为云认证信息**
+   ```bash
+   # 编辑配置文件
+   vim /opt/tx-exporter/config/config.yaml
+   
+   # 根据需要填写华为云AK/SK或用户名密码等认证信息
+   ```
 
-3. 运行项目:
+7. **启动服务**
+   ```bash
+   # 启动服务
+   systemctl start tx-exporter
+   
+   # 检查服务状态
+   systemctl status tx-exporter
+   
+   # 查看日志
+   journalctl -u tx-exporter -f
+   ```
 
-```
-uv run python app.py
-```
+### 验证部署
 
-### 传统方式安装
+启动服务后，可以通过以下方式验证部署是否成功：
 
-1. 安装依赖:
+1. **检查服务状态**
+   ```bash
+   systemctl status tx-exporter
+   ```
 
-```
-pip install -r requirements.txt
-```
+2. **检查监听端口**
+   ```bash
+   netstat -tlnp | grep 9091
+   ```
 
-2. 运行项目:
+3. **查看指标**
+   ```bash
+   curl http://localhost:9091/metrics
+   ```
 
-```bash
-python app.py
-```
+### 更新项目
+
+要更新项目到最新版本：
+
+1. **停止服务**
+   ```bash
+   systemctl stop tx-exporter
+   ```
+
+2. **备份配置文件**
+   ```bash
+   cp /opt/tx-exporter/config/config.yaml /opt/tx-exporter/config/config.yaml.backup
+   ```
+
+3. **更新代码**
+   ```bash
+   # 进入项目目录
+   cd /opt/tx-exporter
+   
+   # 拉取最新代码
+   git pull
+   ```
+
+4. **更新依赖**
+   ```bash
+   # 切换到项目目录
+   cd /opt/tx-exporter
+   
+   # 使用uv更新依赖
+   uv sync
+   ```
+
+5. **恢复配置文件**
+   ```bash
+   cp /opt/tx-exporter/config/config.yaml.backup /opt/tx-exporter/config/config.yaml
+   ```
+
+6. **启动服务**
+   ```bash
+   systemctl start tx-exporter
+   ```
 
 ## 配置文件示例
 
