@@ -6,10 +6,10 @@ After=network.target
 User=root
 WorkingDirectory=/opt/tx-exporter
 # 直接调用虚拟环境的 Python 解释器执行脚本
-ExecStart=/opt/hw-exporter/.venv/bin/python /opt/tx-exporter/app.py
+ExecStart=/opt/tx-exporter/.venv/bin/python /opt/tx-exporter/app.py
 Restart=always
 RestartSec=10
-Environment="PATH=/opt/hw-exporter/.venv/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin"
+Environment="PATH=/opt/tx-exporter/.venv/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin"
 
 [Install]
 WantedBy=multi-user.target
